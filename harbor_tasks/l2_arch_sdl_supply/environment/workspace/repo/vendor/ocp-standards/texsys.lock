@@ -6,7 +6,7 @@ name = "domain-rc"
 version = "0.1.0"
 source = "path"
 path = "../domain-rc"
-digest = "sha256:f293a66be389d7494891414bb16d97ffde3c547a6ae8c6a6f704f5f26fa01ace"
+digest = "sha256:7c95cf826be75af8b122c0199c20d902968448c8713fb08f683ad7ec572ce2fc"
 direct = true
 dependencies = []
 
@@ -15,6 +15,6 @@ name = "ocp-pdk"
 version = "0.1.0"
 source = "path"
 path = "../ocp-pdk"
-digest = "sha256:e3cca779fa5fcdab8ba4cea4ca141065c3451e36c87f99e74e4e3b97ccf12ef8"
+digest = "sha256:9ee56053468aa65fa309c0f4fb36610ba79421c6f5ce6d05bfa02bac41c9568b"
 direct = true
 dependencies = []

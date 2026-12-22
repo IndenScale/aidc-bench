@@ -6,6 +6,6 @@ name = "ocp-pdk"
 version = "0.1.0"
 source = "path"
 path = "../ocp-pdk"
-digest = "sha256:e3cca779fa5fcdab8ba4cea4ca141065c3451e36c87f99e74e4e3b97ccf12ef8"
+digest = "sha256:9ee56053468aa65fa309c0f4fb36610ba79421c6f5ce6d05bfa02bac41c9568b"
 direct = true
 dependencies = []

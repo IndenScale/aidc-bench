@@ -41,7 +41,18 @@ def _copy_vendored_pdks(repo_dir: Path) -> None:
     dst = vendor_dir / pkg
     if dst.exists():
       shutil.rmtree(dst)
-    shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache", "*.pyc"))
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache", "*.pyc", "*.egg-info", ".DS_Store", ".ruff_cache"))
+
+  # L2 only needs SDL checks. Keep the optional water-hammer solver on the
+  # verifier side and fail closed if a workspace requests that study.
+  pipeline = vendor_dir / "domain-rc/src/texsys_domain_rc/derived_pipeline.py"
+  source = pipeline.read_text(encoding="utf-8")
+  start = source.index("    from texsys_datacenter.moc_hotswap import run_hotswap_moc")
+  end = source.index('  if isinstance(design_doc.get("src_study"), dict):', start)
+  pipeline.write_text(
+    source[:start] + '    raise ValueError("Water-hammer studies are unavailable in the L2 workspace")\n\n' + source[end:],
+    encoding="utf-8",
+  )
 
 
 def _write_portable_texsys_toml(repo_dir: Path) -> None:
